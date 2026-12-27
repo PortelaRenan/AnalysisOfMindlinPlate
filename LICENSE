@@ -1,3 +1,9 @@
+Scope: this licence applies only to the original work of Renan Portela in this
+repository (erro_relativo.m and the changes to main_ferreira_19.m). Files adapted
+from A. J. M. Ferreira, "MATLAB Codes for Finite Element Analysis: Solids and
+Structures" (Springer, 2009) remain the work of their author and publisher and
+are not covered by this licence. See README.md for the file-by-file breakdown.
+
 MIT License
 
 Copyright (c) 2026 Renan Portela
