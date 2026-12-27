@@ -18,6 +18,8 @@
 
 This project contains a MATLAB implementation of the **Finite Element Method for the bending of Mindlin plates**, using **4-node quadrilateral (Q4) elements**. It was developed in the first semester of 2019 (**2019.1**) as part of my **Master's in Mechanical Engineering at UNICAMP** (University of Campinas, Brazil).
 
+> **Credit:** most of the finite element code here is adapted from A. J. M. Ferreira's book *MATLAB Codes for Finite Element Analysis: Solids and Structures* (Springer, 2009), in particular its Mindlin plate example (`problem19.m`). My own contribution is the convergence study in `erro_relativo.m`, which compares the energy norm of the FE solution with analytical references for several plate cases, and the small changes in `main_ferreira_19.m` that compute that energy norm. See [Credits](#-credits-and-references) for the file-by-file breakdown.
+
 The code covers the full finite element workflow: mesh generation, element matrices, assembly, boundary conditions, solution of the system and error evaluation. It is meant as **study material** on plate finite elements.
 
 ## 📂 Contents
@@ -87,9 +89,18 @@ You can also open `main_ferreira_19.m` in the MATLAB editor and click **Run**.
 
 ## 📚 Credits and references
 
-The structure of the code and the function names follow the style of the Q4 plate codes in the book below, which is a great resource for learning finite elements in MATLAB:
+The finite element code is adapted from:
 
 - Ferreira, A. J. M. (2009). *MATLAB Codes for Finite Element Analysis: Solids and Structures*. Springer.
+
+| File | Origin |
+|---|---|
+| `main_ferreira_19.m` | Ferreira's `problem19.m` (Mindlin plate in bending), with my additions for the energy norm |
+| `formStiffnessMatrixMindlinQ4.m`, `formForceVectorMindlinQ4.m`, `shapeFunctionQ4.m`, `Jacobian.m`, `gaussQuadrature.m`, `EssentialBC.m`, `solution.m` | Ferreira (2009) |
+| `rectangularMesh.p`, `drawingMesh.p` | Mesh helpers from the same code family, distributed here only as protected files |
+| `erro_relativo.m` | My own work: convergence of the energy-norm error against analytical solutions |
+
+The files adapted from Ferreira (2009) remain the work of their author and publisher and are included for study purposes; the MIT licence in this repository covers only my own contributions (see [`LICENSE`](LICENSE)).
 
 Other useful references on Mindlin plate elements:
 
@@ -106,7 +117,6 @@ Other useful references on Mindlin plate elements:
 **Renan Portela**, PhD in Mechanical Engineering (University of Waterloo, Canada) · Master's in Mechanical Engineering (UNICAMP)
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/renan-miranda-portela)
-[![Email](https://img.shields.io/badge/E--mail-D14836?logo=gmail&logoColor=white)](mailto:YOUR-EMAIL@example.com)
 
 ---
 
